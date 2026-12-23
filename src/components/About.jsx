@@ -22,7 +22,7 @@ export default function About() {
           <div className="story reveal">
             <p className="lead">
               I'm a <b>Forward Deployed Engineer</b> working on{' '}
-              <b>agentic AI</b> — sitting close to the customer, translating
+              <b>agentic AI</b> - sitting close to the customer, translating
               messy real-world problems into shipped, reliable agent systems.
             </p>
             <p>

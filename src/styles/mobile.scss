@@ -385,3 +385,32 @@ html, body {
     min-height: 44px;
   }
 }
+
+/* ==========================================================
+ * Mobile background hardening.
+ * Phones were rendering the hero washed-out / low-contrast because:
+ *  1. `background-attachment: fixed` is unreliable on mobile browsers.
+ *  2. The screen-blend aurora blobs, which sit in the corners on a wide
+ *     laptop, fill a narrow phone viewport and lift the whole backdrop
+ *     toward gray — making `--fg-dim` body text nearly disappear.
+ *  3. The decorative WebGL `Strands` layer (WebGL2 `#version 300 es`)
+ *     is fragile on some phones (can show a broken-canvas box).
+ * Force a solid dark backdrop and calm the decorative layers on phones.
+ * iPad/laptop are intentionally left as-is.
+ * ========================================================== */
+@media (max-width: 900px) {
+  html, body {
+    background-color: var(--bg) !important;
+    background-attachment: scroll !important;
+  }
+}
+@media (max-width: 640px) {
+  /* Decorative WebGL strands off on phones (reliability + perf). */
+  .strands-bg { display: none !important; }
+
+  /* Keep a hint of warmth but stop the blobs from washing the whole
+     narrow screen to gray. These win over the size-only rule above. */
+  .aurora .b1 { opacity: 0.18; }
+  .aurora .b2 { opacity: 0.12; }
+  .aurora .b3 { opacity: 0; }
+}

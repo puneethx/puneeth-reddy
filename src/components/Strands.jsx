@@ -210,7 +210,30 @@ export default function Strands({
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true });
+    // The strand shaders are WebGL2 (`#version 300 es`). On browsers/devices
+    // without WebGL2 — or where context creation fails — bail out cleanly so
+    // we never append a broken/blank <canvas> (some mobile browsers render a
+    // failed canvas as a broken-image placeholder). This layer is purely
+    // decorative, so skipping it is safe.
+    let supportsWebGL2 = false;
+    try {
+      const probe = document.createElement('canvas');
+      const probeGl = probe.getContext && probe.getContext('webgl2');
+      supportsWebGL2 = !!probeGl;
+      // Release the probe context so we don't burn one of the browser's
+      // limited WebGL context slots.
+      probeGl?.getExtension('WEBGL_lose_context')?.loseContext();
+    } catch {
+      supportsWebGL2 = false;
+    }
+    if (!supportsWebGL2) return;
+
+    let renderer;
+    try {
+      renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, webgl: 2 });
+    } catch {
+      return;
+    }
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);

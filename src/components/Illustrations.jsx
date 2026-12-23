@@ -559,3 +559,185 @@ export function DakshaIllustration() {
     </svg>
   )
 }
+
+/* ---------------- SAP Intelligent Product Recommendation (IPR) ---------------- */
+export function IPRIllustration() {
+  return (
+    <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg" className="illus ipr">
+      <defs>
+        <linearGradient id="ipr-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#181820" />
+          <stop offset="1" stopColor="#0c0c11" />
+        </linearGradient>
+        <linearGradient id="ipr-orange" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#e8b48c" />
+          <stop offset="1" stopColor="#c96442" />
+        </linearGradient>
+        <radialGradient id="ipr-glow" cx="0.5" cy="0.5" r="0.5">
+          <stop offset="0" stopColor="rgba(201,100,66,0.4)" />
+          <stop offset="1" stopColor="rgba(201,100,66,0)" />
+        </radialGradient>
+        <pattern id="ipr-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.03)" strokeWidth="1" />
+        </pattern>
+      </defs>
+
+      <rect width="800" height="500" fill="url(#ipr-bg)" />
+      <rect width="800" height="500" fill="url(#ipr-grid)" />
+
+      {/* Pipeline banner */}
+      <g transform="translate(40, 28)" fontFamily="monospace" fontSize="10">
+        <text x="0" y="12" fill="#e8b48c" fontWeight="700">Tender / RFQ</text>
+        <text x="118" y="12" fill="#6b6b74">▸</text>
+        <text x="138" y="12" fill="#e8b48c" fontWeight="700">Requirements</text>
+        <text x="258" y="12" fill="#6b6b74">▸</text>
+        <text x="278" y="12" fill="#e8b48c" fontWeight="700">Evidence</text>
+        <text x="372" y="12" fill="#6b6b74">▸</text>
+        <text x="392" y="12" fill="#e8b48c" fontWeight="700">Recommendation</text>
+      </g>
+
+      {/* ===== LEFT: tender document ===== */}
+      <g transform="translate(44, 80)">
+        <text x="0" y="-6" fontFamily="monospace" fontSize="10" fill="#e8b48c">Tender PDF · 240 pp</text>
+        {/* stacked pages */}
+        <rect x="14" y="8" width="150" height="200" rx="6" fill="#14141b" stroke="#2a2a34" />
+        <rect x="7" y="4" width="150" height="200" rx="6" fill="#17171f" stroke="#2a2a34" />
+        <rect x="0" y="0" width="150" height="200" rx="6" fill="#1c1c25" stroke="#3a3a48" />
+        {/* text lines */}
+        {[22, 34, 46, 58, 82, 94, 106].map((y, i) => (
+          <rect key={i} x="16" y={y} width={i % 3 === 0 ? 118 : 96} height="4" rx="2" fill="#3a3a48" />
+        ))}
+        {/* BOQ table hint */}
+        <rect x="16" y="124" width="118" height="34" rx="3" fill="rgba(232,180,140,0.08)" stroke="rgba(232,180,140,0.25)" />
+        <text x="22" y="137" fontFamily="monospace" fontSize="7" fill="#e8b48c">BOQ · qty × spec</text>
+        <line x1="22" y1="146" x2="128" y2="146" stroke="rgba(232,180,140,0.2)" />
+        {/* flagged clause */}
+        <g transform="translate(16, 168)">
+          <rect x="0" y="0" width="118" height="22" rx="3" fill="rgba(255,255,255,0.02)" stroke="#c96442" strokeWidth="1.4" strokeDasharray="3 3" />
+          <text x="10" y="15" fontFamily="monospace" fontSize="8" fill="#c96442" fontWeight="700">! T&amp;C clause</text>
+          <circle cx="104" cy="11" r="8" fill="none" stroke="#c96442" strokeWidth="1" opacity="0.6">
+            <animate attributeName="r" values="8;13;8" dur="1.8s" repeatCount="indefinite" />
+            <animate attributeName="opacity" values="0.6;0;0.6" dur="1.8s" repeatCount="indefinite" />
+          </circle>
+        </g>
+      </g>
+
+      {/* flow arrow doc -> agents */}
+      <path d="M 210 180 L 262 180" stroke="#c96442" strokeWidth="1.6" fill="none" strokeDasharray="5 5" opacity="0.7">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1s" repeatCount="indefinite" />
+      </path>
+      <polygon points="258,175 270,180 258,185" fill="#c96442" />
+
+      {/* ===== CENTER: Actor–Reflector agent loop ===== */}
+      <g>
+        <circle cx="370" cy="190" r="110" fill="url(#ipr-glow)" />
+        <text x="370" y="92" textAnchor="middle" fontFamily="monospace" fontSize="10" fill="#e8b48c" fontWeight="700">Multi-Agent Extraction</text>
+
+        {/* Query agent */}
+        <g transform="translate(300, 108)">
+          <rect x="0" y="0" width="140" height="30" rx="8" fill="#0f0f14" stroke="rgba(201,100,66,0.55)" strokeWidth="1.4" />
+          <circle cx="14" cy="15" r="3" fill="#e8b48c" />
+          <text x="26" y="19" fontFamily="monospace" fontSize="9" fill="#e8b48c">Query · which pages</text>
+        </g>
+
+        {/* Actor */}
+        <g transform="translate(286, 168)">
+          <rect x="0" y="0" width="120" height="34" rx="9" fill="#0f0f14" stroke="#c96442" strokeWidth="1.8" />
+          <circle cx="16" cy="17" r="3.5" fill="#c96442">
+            <animate attributeName="r" values="3.5;5.5;3.5" dur="1.5s" repeatCount="indefinite" />
+          </circle>
+          <text x="30" y="15" fontFamily="monospace" fontSize="9.5" fill="#f5f5f5" fontWeight="600">Actor</text>
+          <text x="30" y="27" fontFamily="monospace" fontSize="8" fill="#a1a1aa">scan · verbatim</text>
+        </g>
+
+        {/* Reflector */}
+        <g transform="translate(438, 168)">
+          <rect x="0" y="0" width="120" height="34" rx="9" fill="#0f0f14" stroke="rgba(201,100,66,0.6)" strokeWidth="1.4" />
+          <circle cx="16" cy="17" r="3.5" fill="#e8b48c" />
+          <text x="30" y="15" fontFamily="monospace" fontSize="9.5" fill="#f5f5f5" fontWeight="600">Reflector</text>
+          <text x="30" y="27" fontFamily="monospace" fontSize="8" fill="#a1a1aa">validate</text>
+        </g>
+
+        {/* query -> actor */}
+        <path d="M 360 138 L 346 168" stroke="rgba(201,100,66,0.5)" strokeWidth="1.4" fill="none" strokeDasharray="4 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="0.9s" repeatCount="indefinite" />
+        </path>
+        {/* actor <-> reflector loop */}
+        <path d="M 406 180 L 438 180" stroke="#c96442" strokeWidth="1.6" fill="none" strokeDasharray="4 4">
+          <animate attributeName="stroke-dashoffset" from="0" to="-16" dur="0.8s" repeatCount="indefinite" />
+        </path>
+        <polygon points="434,175 446,180 434,185" fill="#c96442" />
+        <path d="M 498 202 C 498 236, 406 236, 346 212" stroke="rgba(232,180,140,0.55)" strokeWidth="1.3" fill="none" strokeDasharray="3 5">
+          <animate attributeName="stroke-dashoffset" from="0" to="24" dur="1.4s" repeatCount="indefinite" />
+        </path>
+        <text x="420" y="250" textAnchor="middle" fontFamily="monospace" fontSize="8" fill="#e8b48c">loop until &lt;complete&gt;</text>
+      </g>
+
+      {/* flow arrow agents -> reco */}
+      <path d="M 560 180 L 612 180" stroke="#c96442" strokeWidth="1.6" fill="none" strokeDasharray="5 5" opacity="0.7">
+        <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1s" repeatCount="indefinite" />
+      </path>
+      <polygon points="608,175 620,180 608,185" fill="#c96442" />
+
+      {/* ===== RIGHT: product recommendation ===== */}
+      <g transform="translate(620, 92)">
+        <text x="0" y="-2" fontFamily="monospace" fontSize="10" fill="#e8b48c">Recommended</text>
+        {[
+          { n: 'Product A-12', c: '0.94', p: '₹ 48.2L' },
+          { n: 'Config B-07', c: '0.88', p: '₹ 31.9L' },
+          { n: 'Product C-03', c: '0.81', p: '₹ 22.4L' },
+        ].map((r, i) => (
+          <g key={i} transform={`translate(0, ${i * 52 + 8})`}>
+            <rect x="0" y="0" width="150" height="44" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(201,100,66,0.4)" />
+            <circle cx="14" cy="15" r="4" fill="url(#ipr-orange)" />
+            <text x="26" y="18" fontFamily="monospace" fontSize="9.5" fill="#f5f5f5" fontWeight="600">{r.n}</text>
+            <text x="10" y="34" fontFamily="monospace" fontSize="8" fill="#4ade80">conf {r.c}</text>
+            <text x="92" y="34" fontFamily="monospace" fontSize="8.5" fill="#e8b48c" fontWeight="700">{r.p}</text>
+          </g>
+        ))}
+      </g>
+
+      {/* ===== BOTTOM: evidence + deviation ===== */}
+      <g transform="translate(44, 300)" fontFamily="monospace" fontSize="9">
+        <rect x="0" y="0" width="360" height="94" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+        <text x="12" y="18" fill="#e8b48c" fontWeight="700">Evidence · traceable to source</text>
+        <circle cx="16" cy="36" r="3" fill="#4ade80" />
+        <text x="26" y="40" fill="#a1a1aa">need: X-ray heat capacity ≥ 300 kHU</text>
+        <text x="26" y="54" fill="#6b6b74">“…tube heat capacity 300 kHU…” · p.84</text>
+        <circle cx="16" cy="72" r="3" fill="#4ade80" />
+        <text x="26" y="76" fill="#a1a1aa">qty 12 · need-set “mobile unit” · p.112</text>
+      </g>
+
+      <g transform="translate(420, 300)" fontFamily="monospace" fontSize="9">
+        <rect x="0" y="0" width="336" height="94" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" />
+        <text x="12" y="18" fill="#e8b48c" fontWeight="700">T&amp;C deviations</text>
+        <g transform="translate(12, 28)">
+          <rect x="0" y="0" width="312" height="18" rx="4" fill="rgba(201,100,66,0.1)" stroke="rgba(201,100,66,0.3)" />
+          <circle cx="10" cy="9" r="3" fill="#c96442" />
+          <text x="20" y="12" fill="#c96442">Payment 90d vs own 45d · critical</text>
+        </g>
+        <g transform="translate(12, 50)">
+          <rect x="0" y="0" width="312" height="18" rx="4" fill="rgba(250,204,21,0.08)" stroke="rgba(250,204,21,0.3)" />
+          <circle cx="10" cy="9" r="3" fill="#facc15" />
+          <text x="20" y="12" fill="#facc15">Warranty 3y vs own 2y · medium</text>
+        </g>
+        <text x="12" y="86" fill="#4ade80">▸ human validates &amp; finalizes quote</text>
+      </g>
+
+      {/* SAP AI Core chip */}
+      <g transform="translate(44, 410)" fontFamily="monospace" fontSize="9">
+        <rect x="0" y="0" width="210" height="28" rx="14" fill="rgba(201,100,66,0.12)" stroke="rgba(201,100,66,0.4)" />
+        <circle cx="16" cy="14" r="4" fill="#c96442">
+          <animate attributeName="opacity" values="1;0.4;1" dur="1.6s" repeatCount="indefinite" />
+        </circle>
+        <text x="30" y="18" fill="#e8b48c">GenAI on SAP AI Core · grounded</text>
+      </g>
+
+      {/* days -> minutes badge */}
+      <g transform="translate(560, 410)" fontFamily="monospace" fontSize="9">
+        <rect x="0" y="0" width="196" height="28" rx="14" fill="rgba(74,222,128,0.1)" stroke="rgba(74,222,128,0.35)" />
+        <text x="16" y="18" fill="#4ade80" fontWeight="700">bid prep · days ▸ minutes</text>
+      </g>
+    </svg>
+  )
+}

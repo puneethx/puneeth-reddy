@@ -48,7 +48,7 @@ export default function Cursor() {
         el.removeEventListener('mouseleave', off)
       })
     }
-  })
+  }, [])
 
   return (
     <>

@@ -114,15 +114,15 @@ export default function App() {
           items={[
             <div className="folder-paper-content" key="p1">
               <FiDownload />
-              <span>Resume</span>
+              <span>grab it</span>
             </div>,
             <div className="folder-paper-content" key="p2">
               <FiDownload />
-              <span>.docx</span>
+              <span>Resume</span>
             </div>,
             <div className="folder-paper-content" key="p3">
               <FiDownload />
-              <span>Grab it</span>
+              <span>.docx</span>
             </div>,
           ]}
           onPaperClick={handleDownload}

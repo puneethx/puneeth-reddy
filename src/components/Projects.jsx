@@ -1,5 +1,5 @@
 import { FiArrowUpRight, FiStar } from 'react-icons/fi'
-import { WarehouseIllustration, CopilotIllustration, DakshaIllustration } from './Illustrations.jsx'
+import { WarehouseIllustration, CopilotIllustration, DakshaIllustration, IPRIllustration } from './Illustrations.jsx'
 import HorizontalCardStack from './HorizontalCardStack.jsx'
 import Pro1 from '../assets/pro1.png'
 import Pro2 from '../assets/pro2.png'
@@ -10,6 +10,7 @@ import Pro6 from '../assets/pro6.png'
 import Pro7 from '../assets/pro7.png'
 import Pro8 from '../assets/pro8.png'
 import Pro9 from '../assets/pro9.png'
+import Neon from '../assets/neon.jpg'
 import './projects.scss'
 
 const projects = [
@@ -32,11 +33,29 @@ const projects = [
     href: '#contact',
   },
   {
+    title: 'SAP Intelligent Product Recommendation (IPR)',
+    tagline: 'Enterprise B2B · Agentic Tender Analysis · SAP AI Core',
+    body: 'An AI solution for B2B suppliers of complex, configurable products that sell through tenders and RFQs. IPR reads long, unstructured tender documents, understands the buyer\'s requirements and specifications, compares the tender\'s legal terms against the supplier\'s own standard terms to flag deviations, and recommends suitable products and configurations — every answer backed by verbatim evidence from the source document. It upgrades a traditional, manual (and ML-based) tender-analysis process into an agentic AI workflow, cutting bid preparation from days to minutes while keeping a specialist in the loop for validation.',
+    tech: ['Agentic AI', 'Tender Analysis', 'SAP AI Core', 'Multi-Agent', 'B2B SaaS'],
+    illustration: 'ipr',
+    featured: true,
+    href: '#contact',
+  },
+  {
     title: 'DRA — Daksha Humanoid Robot Agent',
     tagline: 'Joule Studio · Multi-Agent · Humanoid Robotics',
     body: 'The brain for a humanoid robot — an extension of the warehouse AMR work into full-body physical tasks. A multi-agent Joule system that plans and drives a task like "pick the product from bin A and deliver to zone B" or "inspect items in bin C", orchestrating navigation, manipulation, and inspection with step-by-step analysis and status feedback. Currently under active development.',
     tech: ['Joule Studio', 'Multi-Agent', 'BTP', 'Humanoid'],
     illustration: 'daksha',
+    featured: true,
+    href: '#contact',
+  },
+  {
+    title: 'NEON — AI Operating Layer',
+    tagline: 'Voice AI · 12+ MCP Servers · Screen Vision · Desktop Automation',
+    body: "An AI intelligence companion that sits on top of Windows — I talk to it, it sees my screen, controls my apps, remembers context, and pulls live data from the tools I actually use. Local voice both ways (Whisper speech-to-text + Kokoro text-to-speech on-GPU), a 3D personal knowledge graph, hotkey-triggered screen vision, and desktop + browser automation. The real power is reach: 12+ MCP servers wire it into Calendar, Gmail, a brokerage portfolio, job search, Spotify, GitHub, and Playwright — so it doesn't just chat, it does things. The hard part wasn't the features, it was reliability: staying responsive over long sessions and a safety layer that confirms before anything destructive.",
+    tech: ['MCP', 'Whisper', 'Kokoro', 'Playwright', 'Knowledge Graph'],
+    img: Neon,
     featured: true,
     href: '#contact',
   },
@@ -134,6 +153,7 @@ export default function Projects() {
                 {p.illustration === 'warehouse' && <WarehouseIllustration />}
                 {p.illustration === 'copilot' && <CopilotIllustration />}
                 {p.illustration === 'daksha' && <DakshaIllustration />}
+                {p.illustration === 'ipr' && <IPRIllustration />}
                 {!p.illustration && p.img && <img src={p.img} alt={p.title} />}
                 <div className="scan" />
               </div>

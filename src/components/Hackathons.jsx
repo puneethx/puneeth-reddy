@@ -4,10 +4,20 @@ import Hack2 from '../assets/hack2.jpeg'
 import Hack3 from '../assets/hack3.jpeg'
 import Hack4 from '../assets/hack4.jpeg'
 import Vikas from '../assets/vikas.jpg'
+import TechSpark from '../assets/techspark.jpg'
 import SpecularCard from './SpecularCard.jsx'
 import './hackathons.scss'
 
 const items = [
+  {
+    place: 'Presented',
+    event: 'TechSpark 9.0 · Warehouse Fulfillment',
+    where: 'Infosys · Bangalore DC',
+    year: '2026',
+    body: "Presented the SAPTCG Multi-Agent Warehouse Fulfillment solution — SAP Joule agents resolve bin-empty exceptions, update SAP HANA, and drive a Temi robot to fetch and deliver goods. Our booth drew the event's highest footfall.",
+    img: TechSpark,
+    href: 'https://lnkd.in/p/dHt2dsVD',
+  },
   {
     place: 'Presented',
     event: 'VIKAS 2024 · NexGenTutor',

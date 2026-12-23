@@ -160,4 +160,156 @@
       opacity: 0.8;
     }
   }
+
+  /* ---- SAP BTP credential set (compact grid) ---- */
+  .cert-sub {
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 56px 0 24px;
+  }
+
+  .sap-cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    @media (max-width: 900px) { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 620px) { grid-template-columns: 1fr; }
+  }
+
+  .cert-mini {
+    background: var(--bg-elev);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.45s ease, background 0.45s ease;
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgba(201,100,66,0.14), transparent 40%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      pointer-events: none;
+      z-index: 2;
+    }
+    &:hover {
+      border-color: rgba(201,100,66,0.55);
+      &::before { opacity: 1; }
+      .mini-media img { transform: scale(1.04); }
+      .up { color: var(--accent); }
+      .badge { background: var(--accent); color: #fff; }
+    }
+    > .specular-card__inner {
+      display: flex;
+      flex-direction: column;
+      border-radius: inherit;
+      overflow: hidden;
+      height: 100%;
+    }
+    .mini-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #eef0f2;
+      border-bottom: 1px solid var(--line);
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .badge {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 5px 12px;
+        border-radius: 999px;
+        background: rgba(10, 10, 11, 0.72);
+        backdrop-filter: blur(10px);
+        color: var(--accent);
+        font-family: var(--font-mono);
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 1px solid rgba(201, 100, 66, 0.4);
+        transition: all 0.3s;
+        z-index: 2;
+      }
+    }
+    .mini-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      .issuer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        .anth {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          color: var(--accent);
+          letter-spacing: 0.06em;
+        }
+        .anth-dot {
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: var(--accent);
+          box-shadow: 0 0 10px var(--accent);
+        }
+        .year { color: var(--fg-mute); }
+      }
+      h4 {
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        line-height: 1.3;
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        .up {
+          font-size: 18px;
+          color: var(--fg-mute);
+          transition: all 0.3s;
+          flex-shrink: 0;
+          margin-top: 2px;
+        }
+      }
+      p {
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--fg-dim);
+        flex: 1;
+      }
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 2px;
+        span {
+          font-family: var(--font-mono);
+          font-size: 10.5px;
+          padding: 3px 9px;
+          border-radius: 6px;
+          background: rgba(201, 100, 66, 0.1);
+          border: 1px solid rgba(201, 100, 66, 0.25);
+          color: var(--accent-2);
+        }
+      }
+    }
+  }
 }
